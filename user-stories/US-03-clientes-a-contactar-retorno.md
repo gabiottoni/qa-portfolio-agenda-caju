@@ -1,6 +1,6 @@
 # US-03 — Lista de clientes a contactar para retorno (modo manual e automático)
 
-**Tipo:** Funcionalidade · **Estado:** Refinada · **Área:** Mensagens
+**Tipo:** Funcionalidade · **Estado:** Implementada — a testar · **Área:** Mensagens
 **Depende de:** [US-02](US-02-retorno-manutencao-servicos.md)
 
 ## User Story
@@ -13,7 +13,7 @@
 
 ### Cálculo
 1. **Retorno ideal** = data da última visita em que a cliente fez o serviço + intervalo do serviço.
-2. A cliente entra na lista **alguns dias antes** do retorno ideal; o número de dias é uma definição do salão, com 5 dias por omissão. Fica na lista até marcar ou até a profissional a dispensar.
+2. A cliente entra na lista **alguns dias antes** do retorno ideal; o número de dias é uma definição do salão, com 5 dias por omissão. Fica na lista até marcar, até a profissional a dispensar ou até 90 dias depois do retorno ideal.
 3. A cliente sai da lista assim que tem uma marcação futura confirmada para esse serviço (ou para a manutenção dele).
 4. A lista vem ordenada pelo retorno ideal, primeiro as datas mais próximas ou já passadas. Cada linha mostra "Retorno ideal: dd/mm".
 
@@ -29,8 +29,8 @@
 
 ### Modos
 11. Nas definições, cada profissional escolhe **Automático** ou **Manual**.
-12. **Automático:** só envia para clientes **com consentimento de marketing**. Envia pela API do WhatsApp, no primeiro dia em que a cliente entra na lista.
-13. **Manual:** a lista mostra **todas** as clientes. As que não têm consentimento levam a etiqueta **"Sem consentimento de marketing"**, e a decisão de enviar é da profissional. O botão "Enviar" abre o WhatsApp da profissional com o texto pronto; ela só carrega em enviar.
+12. **Automático:** só envia para clientes **com consentimento de marketing**. Envia pela API do WhatsApp, uma vez por retorno, no primeiro dia em que a cliente entra na lista (todos os dias às 11h20 UTC, entre as 10h e as 20h locais). Limites: 25 mensagens por dia por salão; não envia retornos com mais de 7 dias de atraso, que ficam para o envio manual. Precisa do modelo "retorno_agenda" aprovado pela Meta.
+13. **Manual:** a lista mostra **todas** as clientes. As que não têm consentimento levam a etiqueta **"Sem consentimento de marketing"**, e a decisão de enviar é da profissional. O botão "Enviar pelo WhatsApp" abre o WhatsApp da profissional com o texto pronto e marca a cliente como contactada. Há um filtro "Só clientes que aceitaram marketing".
 14. Em nenhum dos modos aparecem clientes que pediram para não receber (responderam PARAR). Essas são excluídas sempre.
 15. A profissional pode marcar uma cliente como "Contactada" ou "Dispensar" e, assim, ela sai da lista.
 
@@ -122,3 +122,10 @@ Funcionalidade: Clientes a contactar para retorno
     Quando toco em "Contactada" na linha de "Ana Silva"
     Então "Ana Silva" sai da lista
 ```
+
+## Implementação
+
+- **Mensagens → Retornos** (painel), calculado pela função `return_candidates` da base de dados.
+- O texto e o agrupamento ficam em `returns.js`, partilhado entre o painel e a função `return-reminders`. Assim, a mensagem manual e a automática são iguais.
+- O registo `return_contacts` guarda o estado de cada contacto: enviada, contactada, dispensada ou falhou. Uma falha volta a ser tentada no dia seguinte.
+- Definições → **Mensagens de retorno**: modo (manual ou automático), antecedência (0 a 14 dias) e pedido de aprovação do modelo à Meta.

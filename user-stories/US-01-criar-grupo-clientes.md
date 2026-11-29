@@ -1,6 +1,6 @@
 # US-01 — Botão para criar grupos na aba Clientes
 
-**Tipo:** Melhoria · **Estado:** Refinada · **Área:** Clientes
+**Tipo:** Melhoria · **Estado:** Implementada — a testar · **Área:** Clientes
 
 ## User Story
 
@@ -58,3 +58,8 @@ Funcionalidade: Criar grupo de clientes na aba Clientes
     Quando abro uma nova campanha de WhatsApp
     Então o grupo "VIP" aparece na escolha de público
 ```
+
+## Implementação
+
+- Botão **"+ Novo grupo"** na aba Clientes, com pesquisa e seleção de clientes.
+- Os grupos criados sem clientes ficam guardados no salão (`salons.client_groups`) e aparecem nos filtros, na ficha da cliente e nas Campanhas.

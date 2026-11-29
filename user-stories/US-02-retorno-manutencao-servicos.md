@@ -1,6 +1,6 @@
 # US-02 — Campo de retorno/manutenção nos serviços
 
-**Tipo:** Funcionalidade · **Estado:** Refinada · **Área:** Serviços
+**Tipo:** Funcionalidade · **Estado:** Implementada — a testar · **Área:** Serviços
 
 ## User Story
 
@@ -66,3 +66,9 @@ Funcionalidade: Retorno e manutenção nos serviços
     Então o campo de intervalo fica escondido
     E o serviço nunca entra na lista de clientes a contactar
 ```
+
+## Implementação
+
+- Novos campos em `services`: `return_kind` (none, maintenance, return), `return_weeks` e `maintenance_service_id`.
+- A base de dados não aceita um tipo de retorno sem o intervalo (restrição `services_return_weeks_required`).
+- A lista de serviços mostra, por exemplo, "retorno 6 sem." ou "manutenção 3 sem.".

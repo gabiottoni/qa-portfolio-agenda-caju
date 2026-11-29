@@ -15,10 +15,11 @@ bugs/           Relatórios de defeitos (BUG-XX)
 
 | ID | Título | Tipo | Estado |
 | --- | --- | --- | --- |
-| [US-01](user-stories/US-01-criar-grupo-clientes.md) | Botão para criar grupos na aba Clientes | Melhoria | Refinada |
-| [US-02](user-stories/US-02-retorno-manutencao-servicos.md) | Campo de retorno/manutenção nos serviços | Funcionalidade | Refinada |
-| [US-03](user-stories/US-03-clientes-a-contactar-retorno.md) | Lista de clientes a contactar para retorno (modo manual e automático) | Funcionalidade | Refinada |
-| [US-04](user-stories/US-04-ligar-whatsapp-profissional.md) | A profissional liga o próprio WhatsApp ao app | Funcionalidade | Em análise |
+| [US-01](user-stories/US-01-criar-grupo-clientes.md) | Botão para criar grupos na aba Clientes | Melhoria | Implementada — a testar |
+| [US-02](user-stories/US-02-retorno-manutencao-servicos.md) | Campo de retorno/manutenção nos serviços | Funcionalidade | Implementada — a testar |
+| [US-03](user-stories/US-03-clientes-a-contactar-retorno.md) | Lista de clientes a contactar para retorno (modo manual e automático) | Funcionalidade | Implementada — a testar |
+| [US-04](user-stories/US-04-ligar-whatsapp-profissional.md) | A profissional liga o próprio WhatsApp ao app | Funcionalidade | Implementada — a testar com uma conta nova |
+| [US-05](user-stories/US-05-moeda.md) | Escolher a moeda nas Definições | Funcionalidade | Implementada — a testar |
 
 ## Glossário
 

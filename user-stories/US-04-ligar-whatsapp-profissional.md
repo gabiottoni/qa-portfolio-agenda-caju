@@ -1,6 +1,6 @@
 # US-04 — A profissional liga o próprio WhatsApp ao app
 
-**Tipo:** Funcionalidade · **Estado:** Em análise · **Área:** Definições / Integração WhatsApp
+**Tipo:** Funcionalidade · **Estado:** Implementada — a testar com uma conta nova · **Área:** Definições / Integração WhatsApp
 
 ## User Story
 
@@ -21,11 +21,19 @@ Uma das queixas mais comuns sobre outros sistemas é a dificuldade de pôr o Wha
 5. Enquanto o WhatsApp não estiver ligado, o app usa o e-mail, como já faz hoje.
 6. A profissional pode desligar o número a qualquer momento.
 
+## Implementação
+
+- A função `wa-connect` cria o cliente na Kapso (uma vez por salão) e um *setup link* com as ligações `coexistence` (continua a usar a app WhatsApp Business) e `dedicated`, em português.
+- No fim do fluxo, a Kapso volta a `agendacaju.com/?wa=ok&phone_number_id=…&business_account_id=…`.
+- Nesse momento, o painel confirma que o link é deste salão e guarda o número. Também liga o webhook (confirmações e PARAR) e submete à Meta os modelos de lembrete e de confirmação.
+- Na mesma página, Definições → **WhatsApp do salão** permite desligar o número.
+
 ## Pontos em aberto
 
-- [ ] Confirmar se a Kapso oferece o Embedded Signup ou um link de configuração para clientes da plataforma, e qual o custo por número.
-- [ ] Saber o que acontece quando o número já está a ser usado na app WhatsApp Business do telemóvel (migração ou coexistência).
-- [ ] Definir quem paga as conversas de marketing da Meta: o salão ou a Agenda Caju.
+- [x] A Kapso oferece *setup links* com o Embedded Signup da Meta.
+- [ ] Testar de ponta a ponta com uma conta nova (por exemplo, uma testadora do Brasil). O plano da Kapso pode limitar a criação de clientes.
+- [ ] Definir quem paga as conversas de marketing da Meta: o salão (por omissão, `customer_managed`) ou a Agenda Caju.
+- [ ] Os números do Brasil no webhook de respostas (PARAR) ainda são reconhecidos só no formato português.
 
 ## Critérios de aceitação (rascunho)
 
