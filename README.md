@@ -20,6 +20,10 @@ bugs/           Relatórios de defeitos (BUG-XX)
 | [US-03](user-stories/US-03-clientes-a-contactar-retorno.md) | Lista de clientes a contactar para retorno (modo manual e automático) | Funcionalidade | Implementada — a testar |
 | [US-04](user-stories/US-04-ligar-whatsapp-profissional.md) | A profissional liga o próprio WhatsApp ao app | Funcionalidade | Implementada — a testar com uma conta nova |
 | [US-05](user-stories/US-05-moeda.md) | Escolher a moeda nas Definições | Funcionalidade | Implementada — a testar |
+| [US-06](user-stories/US-06-limite-tentativas-login.md) | Bloquear o login após 5 tentativas falhadas em 15 min | Segurança | Implementada — a testar |
+| [US-07](user-stories/US-07-limite-marcacoes-ip.md) | Limite de marcações por IP na página pública | Segurança | Implementada — a testar |
+| [US-08](user-stories/US-08-agente-seguranca-github.md) | Agente de segurança no GitHub | Segurança | Implementada — falta a chave da API |
+| [US-09](user-stories/US-09-trocar-cliente-marcacao.md) | Trocar a cliente numa marcação | Melhoria | Implementada — a testar |
 
 ## Glossário
 
