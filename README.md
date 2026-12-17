@@ -24,6 +24,13 @@ bugs/           Relatórios de defeitos (BUG-XX)
 | [US-07](user-stories/US-07-limite-marcacoes-ip.md) | Limite de marcações por IP na página pública | Segurança | Implementada — a testar |
 | [US-08](user-stories/US-08-agente-seguranca-github.md) | Agente de segurança no GitHub | Segurança | Implementada — falta a chave da API |
 | [US-09](user-stories/US-09-trocar-cliente-marcacao.md) | Trocar a cliente numa marcação | Melhoria | Implementada — a testar |
+| [US-10](user-stories/US-10-replicar-bloqueios.md) | Repetir/replicar bloqueios e cor mais visível na agenda | Melhoria | Implementada — a testar |
+
+## Bugs
+
+| ID | Título | Severidade | Estado |
+| --- | --- | --- | --- |
+| [BUG-01](bugs/BUG-01-bloqueios-repetidos-sem-hora.md) | Bloqueios repetidos ficavam sem hora (00:00–00:00) | Alta | Corrigido |
 
 ## Glossário
 
